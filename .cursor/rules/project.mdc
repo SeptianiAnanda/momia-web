@@ -1,0 +1,10 @@
+---
+description: Aturan project Momia
+alwaysApply: true
+---
+- Project web statis: HTML5, CSS, dan JavaScript vanilla. Tanpa framework dan tanpa build step.
+- Semua gambar di assets/img dalam format WebP, dikompres. Tidak ada gambar base64 di dalam HTML.
+- Landing page untuk iklan: harus ringan dan mobile-first.
+- Konversi utama adalah klik tombol WhatsApp (link wa.me). Jangan ubah struktur link ini tanpa konfirmasi.
+- Tracking lewat Google Tag Manager, bukan tag langsung di HTML.
+- Teks halaman dalam Bahasa Indonesia.
