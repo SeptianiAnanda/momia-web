@@ -195,6 +195,58 @@
     interval: 4500
   });
 
+  /* ---------- Product carousel (Kue Hantaran) — arrows only, no dots ---------- */
+  initCarousel({
+    viewport: "hantaranCarousel",
+    track: "hantaranTrack",
+    prev: "hantaranPrev",
+    next: "hantaranNext",
+    autoplay: true,
+    interval: 3500
+  });
+
+  /* ---------- Product carousel (Birthday Cake) — arrows only, no dots ---------- */
+  initCarousel({
+    viewport: "cakeCarousel",
+    track: "cakeTrack",
+    prev: "cakePrev",
+    next: "cakeNext",
+    autoplay: true,
+    interval: 3500
+  });
+
+  /* ---------- Product carousel (Italian Wedding Cake) — arrows only, no dots ---------- */
+  initCarousel({
+    viewport: "wcCarousel",
+    track: "wcTrack",
+    prev: "wcPrev",
+    next: "wcNext",
+    autoplay: true,
+    interval: 3500
+  });
+
+  /* ---------- Menu tabs (Kue Hantaran) ---------- */
+  var menuTabs = d.getElementById("menuTabs");
+  if (menuTabs) {
+    var mTabs = Array.prototype.slice.call(menuTabs.querySelectorAll(".menu-tabs__tab"));
+    var mPanels = Array.prototype.slice.call(menuTabs.querySelectorAll(".menu-tabs__panel"));
+    mTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var id = tab.getAttribute("aria-controls");
+        mTabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        mPanels.forEach(function (p) {
+          var active = p.id === id;
+          p.classList.toggle("is-active", active);
+          if (active) { p.removeAttribute("hidden"); } else { p.setAttribute("hidden", ""); }
+        });
+      });
+    });
+  }
+
   /* ---------- Portfolio mobile carousel dots ---------- */
   var pGrid = d.getElementById("portfolioGrid");
   var pDots = d.getElementById("portfolioDots");
