@@ -225,6 +225,16 @@
     interval: 3500
   });
 
+  /* ---------- Product carousel (Dessert Table) — arrows only, no dots ---------- */
+  initCarousel({
+    viewport: "dtCarousel",
+    track: "dtTrack",
+    prev: "dtPrev",
+    next: "dtNext",
+    autoplay: true,
+    interval: 3500
+  });
+
   /* ---------- Menu tabs (Kue Hantaran) ---------- */
   var menuTabs = d.getElementById("menuTabs");
   if (menuTabs) {

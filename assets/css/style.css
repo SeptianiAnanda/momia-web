@@ -32,7 +32,7 @@
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 20px); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 20px); -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body {
   font-family: var(--font-body);
   font-weight: 300;
@@ -40,7 +40,10 @@ body {
   background: var(--white);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* 'clip' mencegah scroll horizontal TANPA membuat body jadi scroll container.
+     'hidden' akan merusak position:sticky (header) & menggeser position:fixed
+     (tombol WA) di mobile. */
+  overflow-x: clip;
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -226,9 +229,17 @@ a.topbar__item:hover { opacity: 1; color: var(--secondary); }
   display: flex; flex-direction: column;
 }
 .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
-.card__body { padding: 24px 24px 28px; }
+.card__body { padding: 24px 24px 28px; display: flex; flex-direction: column; flex: 1; }
 .card__title { font-size: 1.3rem; color: var(--primary); margin-bottom: 10px; }
 .card__body p { color: var(--muted); font-size: .96rem; }
+.card__link {
+  margin-top: auto; padding-top: 18px;
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  font-weight: 500; font-size: .95rem; color: var(--primary);
+  transition: gap .2s ease, color .2s ease;
+}
+.card__link:hover { color: var(--primary-dark); gap: 10px; }
+.card__link .ico { width: 18px; height: 18px; fill: currentColor; }
 
 /* ======================================================
    SECTION 5 — READY STOCK
@@ -429,12 +440,15 @@ a.topbar__item:hover { opacity: 1; color: var(--secondary); }
   .hamburger { display: flex; }
   .nav {
     margin-right: 0;
-    position: fixed; inset: 0 0 0 auto; top: 0; width: min(80vw, 320px);
+    position: fixed; top: 0; right: 0; left: auto; bottom: auto;
+    height: 100vh; height: 100dvh; width: min(80vw, 320px);
     background: var(--cream); box-shadow: -10px 0 40px rgba(0,0,0,.18);
     transform: translateX(100%); transition: transform .32s ease;
     padding: calc(var(--header-h) + 24px) 20px 30px; z-index: 120; overflow-y: auto;
   }
   body.nav-open .nav { transform: translateX(0); }
+  /* Angkat header di atas overlay agar menu bisa diklik saat terbuka */
+  body.nav-open .site-header { z-index: 130; }
   body.nav-open::after {
     content: ""; position: fixed; inset: 0; background: rgba(42,21,22,.45); z-index: 110;
   }
