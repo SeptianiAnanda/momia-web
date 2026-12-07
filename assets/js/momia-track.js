@@ -1,7 +1,7 @@
 (function () {
     var API_URL = "https://momia-dashboard.vercel.app/api/track";
     var STORAGE_KEY = "momia_attr";
-    var TIMEOUT_MS = 1500;
+    var TIMEOUT_MS = 3000;
     var busy = false;
   
     // 1. Simpan parameter iklan dari halaman pertama kunjungan
@@ -31,6 +31,11 @@
       fresh.referrer = document.referrer || null;
       saveAttr(fresh);
     }
+
+    // Bangunkan server dasbor saat halaman dimuat, supaya klik pertama tidak lambat
+    try {
+      fetch(API_URL, { mode: "no-cors", cache: "no-store" }).catch(function () {});
+    } catch (e) {}
   
     // 2. Kumpulkan data untuk dikirim ke dasbor
     function getCookie(name) {
