@@ -83,7 +83,7 @@
       try {
         var url = new URL(href);
         var text = url.searchParams.get("text") || "Halo Momia, saya mau tanya produknya.";
-        url.searchParams.set("text", text + " [Ref: " + ref + "]");
+        url.searchParams.set("text", "[Ref: " + ref + "]\n" + text);
         url.search = url.search.replace(/\+/g, "%20");
         return url.toString();
       } catch (e) {
