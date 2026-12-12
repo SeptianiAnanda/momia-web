@@ -637,6 +637,18 @@ a.topbar__item:hover { opacity: 1; color: var(--secondary); }
 .hantaran-highlight p { font-size: clamp(1.15rem, 2.4vw, 1.5rem); line-height: 1.5; margin: 0; }
 .hantaran-highlight strong { color: var(--secondary); font-weight: 600; }
 
+/* ---- Section 3: Label harga mulai ---- */
+.menu-start-price {
+  display: inline-flex; align-items: center; gap: 9px;
+  margin-top: 20px; padding: 11px 26px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--secondary), var(--secondary-soft));
+  color: #fff; font-family: var(--font-head); font-weight: 600;
+  font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1;
+  box-shadow: var(--shadow-primary);
+}
+.menu-start-price svg { width: 19px; height: 19px; fill: currentColor; flex: 0 0 auto; }
+.menu-start-price strong { font-weight: 700; }
+
 /* ---- Section 5: Terms ---- */
 .terms__list { max-width: 860px; margin-inline: auto; display: flex; flex-direction: column; gap: 14px; }
 .terms__item {
@@ -770,6 +782,17 @@ a.topbar__item:hover { opacity: 1; color: var(--secondary); }
   display: block; margin-top: 3px; font-family: var(--font-body); font-weight: 400;
   font-size: .84rem; color: var(--muted); font-style: italic;
 }
+.tier-card__body {
+  padding: 24px 26px 28px; display: flex; flex-direction: column;
+  align-items: center; text-align: center; gap: 16px;
+}
+.tier-card__range {
+  font-family: var(--font-head); font-weight: 600; font-size: 1.5rem; color: var(--text);
+}
+.tier-card__body .menu-start-price {
+  margin-top: 0; padding: 9px 18px; gap: 7px; font-size: .95rem;
+}
+.tier-card__body .menu-start-price svg { width: 16px; height: 16px; }
 .note-box p + p { margin-top: 12px; }
 
 @media (max-width: 860px) {
