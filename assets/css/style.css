@@ -933,3 +933,132 @@ a.topbar__item:hover { opacity: 1; color: var(--secondary); }
 .legal strong { color: var(--text); font-weight: 600; }
 .legal a { color: var(--primary); text-decoration: underline; }
 .legal a:hover { opacity: .8; }
+
+/* ======================================================
+   BAKING CLASS
+   (class khusus; hanya dipakai di baking-class.html)
+   ====================================================== */
+.hero__collage--3 { grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr 1fr; }
+.hc3--1 { grid-column: 1 / 2; grid-row: 1 / 3; border-radius: 22px; box-shadow: var(--shadow-md); }
+.hc3--2 { grid-column: 2 / 3; grid-row: 1 / 2; }
+.hc3--3 { grid-column: 2 / 3; grid-row: 2 / 3; }
+
+.menu-tabs--cards { max-width: none; }
+.menu-tabs--cards .menu-tabs__panel { background: none; border: none; box-shadow: none; overflow: visible; }
+.bclass-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.bclass-card {
+  display: flex; flex-direction: column; background: #fff;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.bclass-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+.bclass-card__body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+.bclass-card__title { font-size: 1.05rem; color: var(--primary); line-height: 1.35; margin-bottom: 8px; }
+.bclass-card__desc { color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
+.bclass-card__price { margin-top: auto; display: flex; align-items: baseline; gap: 10px; }
+.bclass-card__price del { color: var(--muted); font-size: .9rem; }
+.bclass-card__price strong { font-family: var(--font-head); font-size: 1.3rem; color: var(--primary); }
+
+@media (max-width: 992px) { .bclass-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) { .bclass-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+@media (max-width: 480px) {
+  .bclass-card__body { padding: 14px 14px 16px; }
+  .bclass-card__title { font-size: .95rem; }
+  .bclass-card__price { flex-wrap: wrap; gap: 2px 8px; }
+  .bclass-card__price strong { font-size: 1.15rem; }
+}
+@media (max-width: 340px) { .bclass-grid { grid-template-columns: 1fr; } }
+
+/* ======================================================
+   HAMPERS & KUE KERING — LANDING PAGE
+   (class khusus; hanya dipakai di hampers-kue-kering.html)
+   ====================================================== */
+/* Section 1 — Kolase hero 5 foto (1 dominan + 4 pendukung) */
+.hero__sub-accent { color: var(--primary); font-weight: 600; }
+.hero__collage--5 {
+  position: relative;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 12px;
+}
+.hc5--1 { grid-column: 1 / 5; grid-row: 1 / 3; border-radius: 22px; box-shadow: var(--shadow-md); }
+.hc5--2 { grid-column: 5 / 7; grid-row: 1 / 2; }
+.hc5--3 { grid-column: 5 / 7; grid-row: 2 / 3; }
+.hc5--4 { grid-column: 1 / 4; grid-row: 3 / 4; }
+.hc5--5 { grid-column: 4 / 7; grid-row: 3 / 4; }
+
+/* Section 3 — Label kecil di atas judul keunggulan */
+.get__label {
+  display: block; margin-bottom: 4px;
+  font-weight: 500; font-size: .74rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--secondary);
+}
+
+/* Section 4 — Harga mulai + tombol di bawah grid produk */
+.kk-products__foot {
+  display: flex; flex-direction: column; align-items: center; gap: 22px;
+  margin-top: clamp(32px, 5vw, 48px); text-align: center;
+}
+.kk-products__foot .menu-start-price { margin-top: 0; }
+
+/* Section 5 — Dua banner target mitra */
+.kk-aud__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.kk-aud__card {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.kk-aud__media { width: 100%; aspect-ratio: 16 / 9; border: none; border-bottom: 1px solid var(--line); }
+.kk-aud__body {
+  display: flex; flex-direction: column; align-items: flex-start; flex: 1;
+  padding: clamp(24px, 3.5vw, 38px);
+}
+.kk-aud__title { font-size: clamp(1.35rem, 2.6vw, 1.75rem); color: var(--text); }
+.kk-aud__text { color: var(--muted); margin: 14px 0 26px; flex: 1 0 auto; }
+.kk-aud__card--alt {
+  background:
+    radial-gradient(500px 260px at 100% 0%, rgba(218,175,97,.3), transparent 60%),
+    linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-color: transparent; box-shadow: var(--shadow-primary);
+}
+.kk-aud__card--alt .kk-aud__media { border-bottom-color: rgba(255,255,255,.14); }
+.kk-aud__card--alt .eyebrow { color: var(--secondary); }
+.kk-aud__card--alt .kk-aud__title { color: #fff; }
+.kk-aud__card--alt .kk-aud__text { color: rgba(255,255,255,.88); }
+
+/* Section 6 — Timeline vertikal */
+.kk-timeline { position: relative; max-width: 760px; margin-inline: auto; display: flex; flex-direction: column; gap: 18px; }
+.kk-timeline__item { position: relative; display: flex; align-items: flex-start; gap: 20px; }
+.kk-timeline__item:not(:last-child)::before {
+  content: ""; position: absolute; top: 28px; bottom: -46px; left: 27px; width: 2px;
+  background: linear-gradient(180deg, var(--secondary), var(--primary));
+}
+.kk-timeline__num {
+  position: relative; z-index: 1; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; border-radius: 50%; border: 4px solid var(--cream);
+  background: linear-gradient(135deg, var(--secondary), var(--secondary-soft));
+  color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 1.35rem;
+  box-shadow: 0 8px 18px rgba(218,175,97,.4);
+}
+.kk-timeline__body {
+  flex: 1; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 18px 22px; box-shadow: var(--shadow-sm);
+}
+.kk-timeline__body h3 { font-size: 1.08rem; color: var(--primary); margin-bottom: 4px; }
+.kk-timeline__body p { color: var(--muted); font-size: .95rem; }
+
+@media (max-width: 768px) {
+  .kk-aud__grid { grid-template-columns: 1fr; }
+  .kk-products__grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .kk-products__grid .card__body { padding: 14px 14px 18px; }
+  .kk-products__grid .card__title { font-size: 1rem; line-height: 1.35; margin-bottom: 6px; }
+  .kk-products__grid .card__body p { font-size: .85rem; line-height: 1.55; }
+}
+@media (max-width: 480px) {
+  .kk-timeline__item:not(:last-child)::before { left: 22px; top: 23px; bottom: -41px; }
+  .kk-timeline__item { gap: 14px; }
+  .kk-timeline__num { width: 46px; height: 46px; font-size: 1.15rem; border-width: 3px; }
+  .kk-timeline__body { padding: 14px 16px; }
+}
