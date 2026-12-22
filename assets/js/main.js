@@ -235,6 +235,16 @@
     interval: 3500
   });
 
+  /* ---------- Gallery carousel (Baking Class Offline) — arrows only, no dots ---------- */
+  initCarousel({
+    viewport: "bcOfflineCarousel",
+    track: "bcOfflineTrack",
+    prev: "bcOfflinePrev",
+    next: "bcOfflineNext",
+    autoplay: true,
+    interval: 3500
+  });
+
   /* ---------- Menu tabs (Kue Hantaran) ---------- */
   var menuTabs = d.getElementById("menuTabs");
   if (menuTabs) {
